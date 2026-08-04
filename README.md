@@ -31,8 +31,24 @@ Each compare-and-swap maps to 114 LUTs regardless of wiring topology.
 
 | File | Description |
 |---|---|
-| `sorting_network_n16.v` | Synthesizable Verilog, fully pipelined, parameterized width |
-| `tb_sorting_network_n16.v` | Exhaustive 0-1 testbench (all 65,536 binary inputs) |
+| `sorting_network_n16.v` | **Size-optimal**: 60 comparators, depth 10 (Network 01) |
+| `sorting_network_n16_d9.v` | **Depth-optimal**: 61 comparators, depth 9 (Network D01) |
+| `tb_sorting_network_n16.v` | Exhaustive 0-1 testbench for 60/10 |
+| `tb_sorting_network_n16_d9.v` | Exhaustive 0-1 testbench for 61/9 |
+
+### Which one should I use?
+
+| | Size-optimal (60/10) | Depth-optimal (61/9) |
+|---|---|---|
+| Comparators | **60** | 61 |
+| Pipeline depth | 10 | **9** |
+| Latency (cycles) | 10 | **9** |
+| LUTs (est. 32-bit) | **~6,840** | ~6,954 |
+| Flip-flops | 5,632 | **5,120** |
+| Symmetric layers | 10/10 | 7/9 |
+
+Choose **60/10** when area is the constraint. Choose **61/9** when latency matters —
+one extra comparator buys one fewer pipeline stage (10% lower latency, 9% fewer flip-flops).
 
 ## CI Verification
 

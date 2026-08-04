@@ -16,21 +16,35 @@ jobs:
     - name: Install Icarus Verilog
       run: sudo apt-get update && sudo apt-get install -y iverilog
     
-    - name: Compile testbench
+    - name: Compile testbench (60/10 size-optimal)
       run: iverilog -o tb sorting_network_n16.v tb_sorting_network_n16.v
     
-    - name: Run exhaustive 0-1 verification (65536 inputs)
+    - name: Run exhaustive 0-1 verification — 60/10 (65536 inputs)
       run: |
-        vvp tb | tee results.txt
-        grep -q "VERIFIED" results.txt || (echo "VERIFICATION FAILED" && exit 1)
+        vvp tb | tee results_60_10.txt
+        grep -q "VERIFIED" results_60_10.txt || (echo "VERIFICATION FAILED (60/10)" && exit 1)
+    
+    - name: Compile testbench (61/9 depth-optimal)
+      run: iverilog -o tb_d9 sorting_network_n16_d9.v tb_sorting_network_n16_d9.v
+    
+    - name: Run exhaustive 0-1 verification — 61/9 (65536 inputs)
+      run: |
+        vvp tb_d9 | tee results_61_9.txt
+        grep -q "VERIFIED" results_61_9.txt || (echo "VERIFICATION FAILED (61/9)" && exit 1)
     
     - name: Summary
       if: always()
       run: |
         echo "## Sorting Network Verification" >> $GITHUB_STEP_SUMMARY
         echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### Network 01 (60 comparators, depth 10)" >> $GITHUB_STEP_SUMMARY
         echo '```' >> $GITHUB_STEP_SUMMARY
-        cat results.txt >> $GITHUB_STEP_SUMMARY
+        cat results_60_10.txt >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### Network D01 (61 comparators, depth 9)" >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+        cat results_61_9.txt >> $GITHUB_STEP_SUMMARY
         echo '```' >> $GITHUB_STEP_SUMMARY
 
   synthesis:
