@@ -110,7 +110,7 @@ for the full enumeration.
 
 ## License
 
-Public domain ([Unlicense](LICENSE)). Use freely in any FPGA or ASIC design.
+Licensed under [CC BY 4.0](LICENSE) — Heath Hunnicutt. Free to use, share, and adapt with attribution.
 
 ## About
 
