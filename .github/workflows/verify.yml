@@ -1,0 +1,67 @@
+name: Verify Sorting Network
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Icarus Verilog
+      run: sudo apt-get update && sudo apt-get install -y iverilog
+    
+    - name: Compile testbench
+      run: iverilog -o tb sorting_network_n16.v tb_sorting_network_n16.v
+    
+    - name: Run exhaustive 0-1 verification (65536 inputs)
+      run: |
+        vvp tb | tee results.txt
+        grep -q "VERIFIED" results.txt || (echo "VERIFICATION FAILED" && exit 1)
+    
+    - name: Summary
+      if: always()
+      run: |
+        echo "## Sorting Network Verification" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+        cat results.txt >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+
+  synthesis:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install Yosys
+      run: sudo apt-get update && sudo apt-get install -y yosys
+    
+    - name: Synthesize (generic LUT-4)
+      run: |
+        cat > synth.ys << 'EOF'
+        read_verilog sorting_network_n16.v
+        hierarchy -top sorting_network_n16
+        proc; opt
+        synth -lut 4
+        stat
+        EOF
+        yosys synth.ys 2>&1 | tee synth_report.txt
+    
+    - name: Extract LUT count
+      run: |
+        LUTS=$(grep '$lut' synth_report.txt | tail -1 | awk '{print $2}')
+        FLOPS=$(grep 'DFFE' synth_report.txt | tail -1 | awk '{print $2}')
+        echo "## Synthesis Report" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "| Metric | Count |" >> $GITHUB_STEP_SUMMARY
+        echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+        echo "| LUTs (4-input) | $LUTS |" >> $GITHUB_STEP_SUMMARY
+        echo "| Flip-flops | $FLOPS |" >> $GITHUB_STEP_SUMMARY
+        echo "| Comparators | 60 |" >> $GITHUB_STEP_SUMMARY
+        echo "| Pipeline depth | 10 |" >> $GITHUB_STEP_SUMMARY
