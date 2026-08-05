@@ -47,6 +47,32 @@ jobs:
         cat results_61_9.txt >> $GITHUB_STEP_SUMMARY
         echo '```' >> $GITHUB_STEP_SUMMARY
 
+  formal:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Install SymbiYosys + solvers
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y yosys z3 
+        pip install sby
+      
+    - name: Formal verification (BMC, W=2, depth 15)
+      run: |
+        sby -f formal_sorting_network_n16.sby 2>&1 | tee formal_report.txt
+        grep -q "DONE (PASS" formal_report.txt || (echo "FORMAL VERIFICATION FAILED" && exit 1)
+    
+    - name: Summary
+      if: always()
+      run: |
+        echo "## Formal Verification (SymbiYosys)" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+        grep -E 'DONE|Status|summary' formal_report.txt >> $GITHUB_STEP_SUMMARY
+        echo '```' >> $GITHUB_STEP_SUMMARY
+
   synthesis:
     runs-on: ubuntu-latest
     
