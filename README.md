@@ -24,7 +24,19 @@ Most FPGA sorting libraries ship Batcher's bitonic sort (1968).
 | LUTs (Yosys, 32-bit) | 9,120 | **6,840** | **25%** |
 | Flip-flops | 5,643 | **5,643** | same |
 
-LUT counts from Yosys `synth -lut 4` (generic 4-input LUT target, 32-bit elements).
+### LUT counts by element width
+
+The `W` parameter sets the width of each element. Smaller keys = smaller design.
+For an n=16 sorter, 4-bit keys (values 0–15) are a natural fit.
+
+| Element width | LUTs | LUTs/comparator | Tang Nano 20K utilisation |
+|---|---|---|---|
+| 4-bit | 720 | 12 | 3.5% |
+| 8-bit | 1,620 | 27 | 7.8% |
+| 16-bit | 3,300 | 55 | 15.9% |
+| 32-bit | 6,840 | 114 | 33.0% |
+
+LUT counts from Yosys `synth -lut 4` (generic 4-input LUT target).
 Each compare-and-swap maps to 114 LUTs regardless of wiring topology.
 
 ## Files
