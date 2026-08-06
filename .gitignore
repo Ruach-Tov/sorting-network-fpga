@@ -1,3 +1,7 @@
 tb
 tb_d9
 *.vcd
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+formal_sorting_network_n16_*/
