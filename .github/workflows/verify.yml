@@ -57,10 +57,8 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y yosys z3 boolector
-        pip install sby-ng || true
-        # Install SymbiYosys from YosysHQ
         git clone https://github.com/YosysHQ/sby.git /tmp/sby
-        cd /tmp/sby && sudo python3 setup.py install
+        cd /tmp/sby && sudo make install
       
     - name: Formal verification (BMC, W=2, depth 15)
       run: |
