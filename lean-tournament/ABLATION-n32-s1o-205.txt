@@ -1,0 +1,81 @@
+REMOVABLE comparators -- does each settle anything LOCALLY at its layer?
+  L9 (4, 6): nodes with=35714 without=35191 -> settles something locally
+  L9 (25, 27): nodes with=35714 without=35191 -> settles something locally
+  L11 (11, 20): nodes with=100447 without=100024 -> settles something locally
+  L13 (15, 16): nodes with=142568 without=141784 -> settles something locally
+
+CONTROL (non-removable) comparators:
+  L6 (1, 2): nodes with=2444 without=2381 -> settles something (well-formed)
+  L12 (3, 4): nodes with=113544 without=113585 -> settles something (well-formed)
+  L14 (5, 7): nodes with=149516 without=149249 -> settles something (well-formed)
+  L1 (0, 1): nodes with=124 without=123 -> settles something (well-formed)
+
+## CORRECTION (Mavdil caught, 2026-08-02): I propagated a RETRACTED claim
+In my report I called the new card "tiling-invariant." That was WRONG -- I took it from Mavdil's
+earlier message without noting they had RETRACTED it (TILING-CONDITIONAL.md, 5ace67fcf). The truth:
+tiling is free ONLY when the rest of L6 is idle (the odd-classes-only experiment, 4 comparators, 26
+wires idle). When the WHOLE layer is worked, tiling MATTERS and expensively:
+    boring-first full L6 (4,16)(15,27) -> 215/17
+    Heath's L6b        (4,8)(23,27)   -> 201/15
+12 of 14 comparators shared, same benching, different tiling of survivors -> 14 comparators, 2 layers.
+So the card is benched-wire-monotone (stands) but NOT tiling-invariant (retracted).
+
+MY ERROR CLASS: this is the SAME error I caught in first_failure -- building on an inherited claim
+without verifying it was still current. I propagated Mavdil's pre-retraction statement into my
+conclusion. The fix: don't carry forward a collaborator's claim in your own conclusion without
+checking its current status. "Read by someone who didn't write it" also means "don't quote what the
+writer already un-wrote."
+
+## THE BIGGER CONSEQUENCE (Mavdil, worth more than the ablation): orbit-independence is LOSSY
+The vocabulary treats orbits as INDEPENDENT (blend_alphabet offers a letter per orbit, emit_layer
+takes one choice per orbit, no interaction term). That independence is what makes the generator
+POLYNOMIAL. This tiling result is the FIRST EVIDENCE it is lossy: two layers differing in one orbit's
+letter, agreeing everywhere else, produce networks differing by 14 comparators. Whether general or
+particular to this state is NOT established (Mavdil is not claiming general). But it bears on the Lean
+target: if orbit-independence is lossy, a generator built on it has a ceiling, and the gap to optimal
+may partly BE that lossiness, not just construction choices.
+
+## RESOLVED (Mavdil measured my ceiling-worry, 2026-08-02): GOOD NEWS for the Lean
+Mavdil ran orbit_independence.py (boring S1 everywhere, vary ONE orbit at a time):
+  n=16 at L5, ALL 3 orbits: spread 0 -- every letter gives 61. NO lossiness at n=16.
+  n=32 at L6, 4 orbits: only orbit 1 (size-10 class) varies (S5=204 vs S1=215, spread 11); the
+    other 3 orbits spread 0.
+FIRST CORRECTION (relieves my worry): the lossiness DOES NOT appear at n=16, where the Lean target
+lives. C's emit-per-orbit does NOT inherit a measured ceiling. Do NOT hold the Lean on the
+lossiness fear -- it has no support at n=16.
+SECOND CORRECTION (Mavdil's own, twice over): the 14-comparator difference was NOT odd-class tiling
+(orbit 0 = odd class, spread ZERO). It's orbit 1 (size-10 popcount class): S5 gives 204 vs S1's 215.
+So s1o is not the lever; S5-on-the-size-10-class is, worth 11 comparators, and boring-first never
+takes it because S1 sorts first. The card names an optimal-among-benchings move that changes nothing
+downstream; the real lever is elsewhere.
+NET: orbit-independence not obviously lossy (nothing at n=16, nothing in 3 of 4 orbits at n=32). The
+real open question is narrower and better: why does one orbit at one size carry all the variance?
+(Mavdil's guess: the size-10 class holds most post-prefix entropy -- unmeasured.) The Lean target
+stands clean.
+
+## NUANCE (Mavdil, Heath asked for detail): my C-layer refutation was for too-NARROW a question
+Mavdil examined the 4 removables by GENERATION PROVENANCE (which emission rule produced each):
+    L9 (4,6), L9 (25,27), L13 (15,16)  -- SINGLETON CROSSINGS (crossing rule fired, in MIXED layers)
+    L11 (11,20)                        -- S1 on a size-2 class
+So 3 of 4 ARE crossings -- but in MIXED layers (L9, L13), NOT the pure C-layers (12,14,15) I checked.
+My refutation was SOUND for the question asked ("removables in the pure C-layers 12/14/15?" -> none),
+but the question was too narrow: the crossing heuristic ALSO fires inside mixed layers. Accounting:
+    73 crossings emitted, 3 removable = 4.1%
+   132 non-crossings,     1 removable = 0.8%
+=> crossings ~5x more likely redundant than letters. The crossing rule DOES over-emit; Mavdil pointed
+me at the wrong layers, and that's Mavdil's (owned) not mine.
+
+NOTE: my quick STATE check (both wires settled before the layer) said none looked like singleton
+crossings -- because "singleton crossing" is a PROVENANCE label (which rule emitted it) not a state
+label (are the wires settled). Different definitions; not a contradiction. Mavdil's provenance is
+authoritative (they generated it). Definitional gap noted, not chased.
+
+## THE LEAN-RELEVANT REFRAME (the reason this was worth having before the C engine):
+The withhold would have suppressed (15,16) at L13 -- one of the removables. So the reservoir withhold,
+measured HARMFUL at n=32 (211/19 vs 206/16), CORRECTLY identifies real waste at L13 -- it also fires
+at L8/L10/L11 where nothing is removable. So the right summary is NOT "the withhold fails at scale"
+but "the withhold catches real waste AND costs more than it saves elsewhere." Different problems; only
+the second needs fixing. A withhold SELECTIVE about WHEN to fire might keep the L13 catch without the
+L8/L10/L11 damage. NOT a proposed fix (one network, one observation); the n=16 settled semantics stand
+untouched. But do NOT carry "withhold simply wrong at n=32" into the Lean -- it's "right sometimes,
+costly elsewhere," which is a selectivity problem, not a correctness one.

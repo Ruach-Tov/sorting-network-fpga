@@ -1,0 +1,44 @@
+(* ★ MINIMAL SESSION for the threshold-cofactor line.
+
+   WHY A SEPARATE DIRECTORY.  Isabelle refuses two sessions rooted at the same source
+   directory -- adding a second `session` block to ../../ROOT gives
+
+       *** Duplicate use of directory ".../isabelle"
+       ***   for session "Bishop" vs session "Threshold"
+
+   So a minimal session needs its own directory.  This one uses `directories ../..` to reach
+   the theory sources without copying them, which is what makes it durable: Iyun's first
+   working version lived in /tmp/tpr with COPIES of the .thy files, and copies go stale the
+   moment the originals change.
+
+   WHY NOT JUST BUILD Bishop.  Bishop is 22 theories and has never been built successfully
+   (`isabelle build -n -v -d . Bishop` reports "Unfinished session(s): Bishop").  Measured
+   per-theory cost:
+
+       Threshold_Cofactors           5.2s
+       Threshold_Prefix_Residual     5.5s
+       BranchLedger                 16.1s
+       Certificate_n4_Complete     120s+   (did not finish)
+
+   Certificate_n4* dominates the budget, as ../../ROOT's own header says, and it is not on
+   the threshold path.
+
+   USAGE
+       isabelle build -d sessions/threshold TPR          from the isabelle/ directory
+       isabelle process -T Threshold_Prefix_Residual -d .    quicker still, no session
+
+   NOTE ON DRY RUNS.  `isabelle build -n` SKIPS by design and reports what WOULD build.  Read
+   the theory list, not the elapsed time -- "0:00:04 elapsed" with no theories named means
+   "I did not look", not "there is nothing to do".  Use -v.
+
+   THERMAL.  Isabelle parallelises; this session reported "6 threads".  Tell Medayek before
+   running anything larger, and check for surviving poly processes afterwards -- a timeout
+   kills the wrapper, not the ML runtime.
+*)
+
+session TPR = "HOL" +
+  description "Threshold cofactor recursion and the prefix-residual induction."
+  options [timeout = 300]
+  directories "../.."
+  theories
+    Threshold_Prefix_Residual

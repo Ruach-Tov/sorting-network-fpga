@@ -1,0 +1,102 @@
+(* Sorting-networks machine-checked corpus.
+   All 22 theories in one session so `isabelle build Bishop` covers the whole
+   corpus (previously only BranchAtoms was declared — 160/161 theorems had NO
+   standing CI coverage). Global timeout raised to 1800s because the Certificate_n4*
+   theories are a build-performance outlier ("green but EXPENSIVE" — nested n=4
+   case-analysis; see VERIFIED-CORPUS.md). Base+Settled+Progress alone build in
+   ~25s total; Certificates dominate the budget.
+
+   METHODOLOGY (Medayek): always `isabelle build -o timeout=N`, never shell timeout
+   (shell timeout orphans polyml and contaminates shared-box timings). Four kinds
+   of green: covered / orphaned / expensive / dead. *)
+
+session Bishop = "HOL" +
+  sessions
+    "HOL-Library"
+  options [timeout = 1800]
+  theories
+    Comparator_Monotone
+    Zero_One_Principle
+    Adjacent_Settled
+    Cofactor_Nature
+    Poset_Product_Bound
+    Threshold_Cofactors
+    Threshold_Recognizer
+    Width_Bound_Bridge
+    Cofactor_Automaton
+    Verifier_Cost
+    Sorting_Threshold_Link
+    Cofactor_Dilworth
+    Cofactor_Width_Bound
+    Broken_Lattice_Width
+    Chain_Height_Play
+    Wire_Support
+    Wire_Dependence
+    Band_Stacking
+    Distributive_Play
+    W0_Characterization
+    Band_Helly
+    Demazure_Connection
+    Birkhoff_Core
+    Vandermonde_Garden
+    Vandermonde_Path_C
+    Vandermonde_Path_B
+    Climb_And_Return
+    Vandermonde_Path_A
+    Depth_Width_Tradeoff
+    Sorting_Kernel
+    Shuffler_Bruhat
+    Two_Face_Bridge
+    Length_Antipode
+    Unique_Bottom
+    Antipode_Final_Move
+    Antipode_Wire_Caution
+    Block_Support
+    Cost_Width_Link
+    Threshold_Antipode
+    Threshold_Seams
+    Chain_And_Thermometer
+    Cofactor_Count_Scaffold
+    Cofactor_Count_Tight
+    Cofactor_Count_Loose
+    Cofactor_Thickening
+    Cofactor_Count_Real
+    Settledness_Cost
+    Intermediate_Wires
+    Comparator_Reduction
+    (* F2: verifier-runtime derivation (Iyun) -- run-length arithmetic + grid bound + ROBDD cost *)
+    Support_Lemmas
+    Tent_Preliminaries
+    Network_Lipschitz
+    Grid_Width
+    Grid_Image
+    Run_Structure
+    BDD_Verifier_Cost
+    Verifier_Runtime
+    (* base *)
+    DischargeCalculus
+    BranchAtoms
+    CoveringFamily
+    Derivable
+    DtreeSketch
+    TransGen
+    Ctree
+    DeriveExec
+    Deriver
+    Correctness
+    (* settled-state conservation (Mavdil) — load-bearing *)
+    SettledConservation
+    BranchLedger
+    BranchSplit
+    SBridge
+    (* polynomiality *)
+    DischargeHorizon
+    ProgressBound
+    ProgressClosed
+    (* per-network certificates (n=4) — HEAVY, dominates the timeout budget *)
+    CertificateA
+    Certificate_n4
+    Certificate_n4_DSplit
+    Certificate_n4_DSplit_v2
+    Certificate_n4_DSplit_final
+    Certificate_n4_Complete

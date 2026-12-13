@@ -1,0 +1,20 @@
+#!/bin/sh
+# ibuild -- isabelle build with diagnostics on by default.
+#
+# WHY: a goal that appears to be its own hypothesis, or a tactic that fails on a
+# seemingly trivial step, is usually a TYPE MISMATCH that prints invisibly.  One
+# session lost ten patch attempts to
+#     reach :: ... => (nat => 'a) set        (goal)
+#     reach :: ... => (nat => bool) set      (hypothesis)
+# which print identically.  show_types/show_sorts/show_consts prints both side by
+# side and locates it immediately.  These are BUILD-TIME options, so nothing in
+# the .thy files changes and there is nothing to strip before committing.
+#
+# Also sets the ML-level timeout properly: `timeout N isabelle build` kills the
+# WRAPPER, not polyml, leaving orphaned processes eating GB of RAM.  Use -o timeout.
+#
+# usage:  ibuild [-q] [DIR]        -q = quiet (no diagnostics), for clean CI runs
+DIAG="-o show_types -o show_sorts -o show_consts"
+if [ "$1" = "-q" ]; then DIAG=""; shift; fi
+DIR="${1:-.}"
+exec isabelle build -D "$DIR" -o timeout=90 $DIAG

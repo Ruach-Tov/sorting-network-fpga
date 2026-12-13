@@ -1,0 +1,31 @@
+(* Bridge session: Threshold_ROBDD_Bridge against the AFP ROBDD BDT theory.
+
+   Imports BDT BY PATH (plain `BDT`, not session-qualified "ROBDD.BDT" -- the latter requires the
+   ROBDD session, which drags the refinement stack: Automatic_Refinement, Collections, Refine_Monadic,
+   Sepref_Prereq. Path import gets Bool_Func + BDT and nothing else). document_files "root.bib" supplies
+   the Boolean_Expression_Checkers-AFP bibtex key so BDT.thy:14's \<^cite> resolves during theory
+   processing (there is no option to suppress the cite; it must resolve).
+
+   The AFP .thy files (BDT.thy, Bool_Func.thy) are NOT committed and NOT referenced by an absolute
+   /nix/store path (that path changes whenever the afp-nix flake rebuilds -- the same staleness trap as
+   building from a /tmp snapshot). Copy them beside this ROOT from the flake at use-time, as
+   sessions/bdt/ROOT does:
+
+       P=$(nix build --no-link --print-out-paths /home/heath/Ruach-Tov/afp-nix#afp)
+       cp $P/thys/ROBDD/{BDT,Bool_Func}.thy sessions/bridge/
+       isabelle build -d sessions/bridge BR   (from research/sorting-networks/isabelle/)
+
+   NOTE (2026-08-24): shannon_build_val in Threshold_ROBDD_Bridge.thy does NOT yet complete in bounded
+   time (>5min, higher-order unification against shannon_build's nested let). The bridge is written and
+   shannon_total is zero-sorry, but the val step needs a rewrite (a direct val_ifex simp recursion, or a
+   strengthened induction) before this session finishes. See BLA-DUAL-CONFIRMED.md.
+*)
+session BR = "HOL" +
+  options [document = false]
+  directories
+    "../.."
+    "."
+  theories
+    "../../Threshold_ROBDD_Bridge"
+  document_files
+    "root.bib"

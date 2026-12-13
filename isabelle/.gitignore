@@ -1,0 +1,8 @@
+# Scratch / ephemeral build-session directories (iso-run, minimal-context extractions).
+# Convention: any dir starting with underscore is scratch and gitignored by design.
+_scratch/
+_*/
+# Staged/verified-but-not-yet-placed theory fragments
+*.thy.staged
+# Isabelle build heaps / logs if any leak here
+*.log

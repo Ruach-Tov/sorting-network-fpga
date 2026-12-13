@@ -1,0 +1,63 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["fedfd59a5035ce38.olean"],
+  "m": false,
+  "i": "a2bde6c3f1575f59.ilean",
+  "c": "e630a3fa41e6ea96.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/heath/Ruach-Tov/research/sorting-networks/lean-port/.lake/build/lib/lean /nix/store/85v4i6rxg8wbcak3sr8g9k8kbp3mx9wk-lean4-4.35.0/bin/lean /home/heath/Ruach-Tov/research/sorting-networks/lean-port/DischargeCalculus.lean -o /home/heath/Ruach-Tov/research/sorting-networks/lean-port/.lake/build/lib/lean/DischargeCalculus.olean -i /home/heath/Ruach-Tov/research/sorting-networks/lean-port/.lake/build/lib/lean/DischargeCalculus.ilean -c /home/heath/Ruach-Tov/research/sorting-networks/lean-port/.lake/build/ir/DischargeCalculus.c --setup /home/heath/Ruach-Tov/research/sorting-networks/lean-port/.lake/build/ir/DischargeCalculus.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "DischargeCalculus.lean:44:13: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:44:21: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:44:33: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:53:13: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:53:25: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:62:15: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:63:15: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:63:27: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲",
+   "level": "warning"},
+  {"message":
+   "DischargeCalculus.lean:79:0: comparator_axiom : ∀ (i j : Nat) (v : Config), i ≠ j → applyComp (i, j) v i ≤ applyComp (i, j) v j",
+   "level": "info"},
+  {"message":
+   "DischargeCalculus.lean:80:0: applyComp_untouched : ∀ (i j k : Nat) (v : Config), k ≠ i → k ≠ j → applyComp (i, j) v k = v k",
+   "level": "info"},
+  {"message":
+   "DischargeCalculus.lean:81:0: run_snoc : ∀ (net : Network) (c : Comparator) (v : Config), run (net ++ [c]) v = applyComp c (run net v)",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["«sorting-networks»/DischargeCalculus:extraDep",
+     [["@«sorting-networks»:extraDep", "00000000000006bb"]]],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.35.0, commit ", "21c42906adea99f5"],
+  ["/home/heath/Ruach-Tov/research/sorting-networks/lean-port/DischargeCalculus.lean",
+   "124b9e6a878f6469"],
+  ["options", [["-DautoImplicit=false", "4a85acb881fd49d0"]]],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: DischargeCalculus", "4e8dadadc645a92a"],
+  ["Package.id?: (some sorting-networks)", "4e17410043e075e1"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "efd1182ff217d751"}

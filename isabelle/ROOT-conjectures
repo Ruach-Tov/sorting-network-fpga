@@ -1,0 +1,9 @@
+(* Conjectures session -- theories carrying named, greppable 'sorry' frontier lemmas.
+   Kept SEPARATE from the main Bishop corpus so "the main corpus builds sorry-free" stays
+   true, while the honestly-owed cost headline is stated with its frontier marked.
+   Build: isabelle build -d . Conjectures *)
+session Conjectures = "HOL" +
+  options [timeout = 300, quick_and_dirty]
+  theories
+    Comparator_Reduction
+    Cost_Honest

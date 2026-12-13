@@ -1,0 +1,47 @@
+(* ★ CACHE THE AFP'S BDT THEORY -- where ro_ifex_unique lives.
+
+   WHY THIS ROOT EXISTS, and the mistake it corrects.
+
+   I reported "BDTonly builds in 17s with document = false".  THAT WAS WRONG.  Reconstructing
+   it: the build FAILED both with and without the option, in 18.4s and 17.2s respectively --
+   A SUCCESSFUL BUILD AND A FAILED ONE TOOK THE SAME TIME, which should have told me nothing
+   had changed.  I then ran `isabelle build -n -v`, saw "Session Unsorted/BDTonly" with no
+   "Unfinished", and read that as success.  After a FAILED build, -n still reports the session
+   as KNOWN -- it is declared in this file.  Iyun could not reproduce the 17s because it never
+   worked.
+
+   THE ACTUAL PROBLEM.  BDT.thy line 14 has a \<^cite> antiquotation naming
+   Boolean_Expression_Checkers-AFP.  The cite is elaborated during THEORY PROCESSING, not only
+   document build, so `document = false` does not suppress it:
+
+       *** Bad bibtex_entry "Boolean_Expression_Checkers-AFP" (line 14 of BDT.thy)
+
+   And there is no option to disable the check -- `check_bibtex` does not exist;
+   document_bibliography defaults false already and does not help.
+
+   THE FIX IS TO SUPPLY THE ENTRY, not suppress the check: document_files "root.bib" with a
+   minimal bibtex record for the cited key.  Inside the AFP's own session this resolves from
+   the AFP bibliography; standalone, we provide it.
+
+   That also explains Iyun's puzzle -- why BDT loads fine INLINE in their bridge session but
+   fails as a standalone cache.  An inline dependency is processed under the importing
+   session's document context; a session TARGET elaborates its own cites.
+
+   MEASURED, this time by reading "Finished BDTonly" rather than the absence of a word:
+       cold   11s        (Bool_Func + BDT against HOL)
+       warm    4.5s      (cached heap)
+
+   USAGE.  Copy BDT.thy and Bool_Func.thy beside this ROOT from the AFP flake:
+       P=$(nix build --no-link --print-out-paths /home/heath/Ruach-Tov/afp-nix#afp)
+       cp $P/thys/ROBDD/{BDT,Bool_Func}.thy sessions/bdt/
+       isabelle build -d sessions/bdt BDTonly
+   The .thy files are deliberately NOT committed -- they belong to the AFP and copying them
+   into the repo would create the same staleness trap as building from a /tmp snapshot.
+*)
+
+session BDTonly = "HOL" +
+  options [document = false]
+  theories
+    BDT
+  document_files
+    "root.bib"

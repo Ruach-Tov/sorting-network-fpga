@@ -1,0 +1,19 @@
+name = "tournament"
+defaultTargets = ["tournament"]
+
+[[lean_lib]]
+name = "Tournament"
+
+[[lean_exe]]
+name = "tournament"
+root = "Main"
+
+[[lean_lib]]
+name = "WordGen"
+
+[[lean_lib]]
+name = "WordGenTest"
+
+[[lean_exe]]
+name = "wordgen-test"
+root = "TestMain"
